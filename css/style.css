@@ -1,387 +1,575 @@
 
+/* =====================================
+   PINK & CHIC PORTFOLIO - MALAK
+===================================== */
 
+/* COLORS */
 :root {
-
-    --bg-color: #0b0718;
-    --bg-secondary: #100b20;
-    --card-color: #171027;
-
-    --primary-color: #a855f7;
-    --secondary-color: #c084fc;
-    --light-purple: #d8b4fe;
-
-    --text-color: #ffffff;
-    --text-secondary: #bdb5ce;
-
-    --border-color: #332348;
-    --hover-color: #7e22ce;
-
-    --font-family: Arial, sans-serif;
-
-    --border-radius: 12px;
+    --bg: #F3EDFA;
+    --white: #FFFFFF;
+    --pink: #DCC9EE;
+    --pink-dark: #B18ACF;
+    --burgundy: #451b62;
+    --burgundy-dark: #492D63;
+    --text: #30243A;
+    --gray: #81748C;
+    --border: #E4D7EF;
+    --shadow: 0 10px 35px rgba(73, 45, 99, 0.12);
     --transition: 0.3s ease;
 }
 
 
-
-
+/* GENERAL */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
     scroll-behavior: smooth;
 }
 
 body {
-    font-family: var(--font-family);
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    line-height: 1.6;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Poppins', Arial, sans-serif;
+    line-height: 1.7;
 }
 
-
-/* ==============================
-   3. NAVIGATION
-============================== */
-
-header {
-    background-color: #3b1944;
-    border-bottom: 1px solid var(--border-color);
+a {
+    text-decoration: none;
 }
 
+img {
+    max-width: 100%;
+}
+
+/* NAVBAR */
 .navbar {
-    min-height: 80px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px 7%;
+    box-shadow: var(--shadow);
 }
 
-.logo {
-    color: white !important;
-    font-size: 28px;
-    font-weight: bold;
+.navbar-brand {
+    color: var(--burgundy) !important;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.navbar-brand span,
+.footer h3 span {
+    color: var(--pink-dark);
 }
 
 .nav-link {
-    color: #927595 !important;
+    color: var(--text) !important;
+    font-weight: 600;
+    margin: 0 8px;
     transition: var(--transition);
-    margin-left: 10px;
 }
 
 .nav-link:hover {
-    color: var(--secondary-color) !important;
+    color: var(--pink-dark) !important;
 }
 
+.contact-nav {
+    background: var(--burgundy);
+    color: white !important;
+    padding: 9px 22px;
+    border-radius: 30px;
+}
 
-/* ==============================
-   4. HERO SECTION
-============================== */
-
+/* HERO */
 .hero {
-    min-height: 80vh;
-    padding: 70px 8%;
-
+    min-height: 85vh;
+    padding: 90px 8%;
     display: flex;
     align-items: center;
 }
 
 .hero-content {
-    padding-right: 30px;
+    max-width: 650px;
 }
 
-.welcome {
-    color: var(--secondary-color);
+.eyebrow {
+    color: var(--pink-dark);
+    font-weight: 700;
     letter-spacing: 3px;
     font-size: 13px;
-    margin-bottom: 18px;
 }
 
-.hero h2 {
-    font-size: 48px;
-    margin-bottom: 8px;
+.hero h1 {
+    color: var(--burgundy);
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 20px 0;
 }
 
-.hero h2 span {
-    color: var(--primary-color);
+.hero h1 span {
+    color: var(--pink-dark);
 }
 
-.hero h3 {
-    color: var(--secondary-color);
-    font-size: 22px;
-    margin-bottom: 20px;
+.hero-description {
+    color: var(--gray);
+    font-size: 17px;
+    max-width: 520px;
 }
 
-.hero-content > p:not(.welcome) {
-    color: var(--text-secondary);
-    margin-bottom: 28px;
+.profile-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
 }
 
-
-/* ==============================
-   5. PROFILE PHOTO
-============================== */
-
-.hero-image {
-    width: 280px;
-    height: 280px;
-
-    padding: 7px;
-
-    border: 3px solid var(--primary-color);
+.profile-decoration {
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    background: var(--pink);
     border-radius: 50%;
-
-    box-shadow: 0 0 35px #9333ea35;
+    z-index: 0;
 }
 
-.hero-image img {
-    display: block;
-    width: 100%;
-    height: 100%;
-
+.profile-photo {
+    position: relative;
+    z-index: 1;
+    width: 290px;
+    height: 290px;
     object-fit: cover;
     border-radius: 50%;
+    border: 8px solid white;
+    box-shadow: var(--shadow);
 }
 
+/* BUTTONS */
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
 
-/* ==============================
-   6. COMMON SECTIONS
-============================== */
+.btn-main,
+.btn-outline {
+    display: inline-block;
+    padding: 13px 27px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: var(--transition);
+}
 
+.btn-main {
+    background: var(--burgundy);
+    color: white;
+}
+
+.btn-main:hover {
+    background: var(--burgundy-dark);
+    color: white;
+    transform: translateY(-4px);
+}
+
+.btn-outline {
+    border: 2px solid var(--burgundy);
+    color: var(--burgundy);
+}
+
+.btn-outline:hover {
+    background: var(--burgundy);
+    color: white;
+}
+
+.student-info {
+    margin-top: 25px;
+    color: var(--gray);
+    font-size: 14px;
+}
+
+/* SECTIONS */
 .section {
-    padding: 70px 8%;
-    scroll-margin-top: 20px;
+    padding: 85px 8%;
 }
 
-.section-title {
-    color: var(--secondary-color);
-    font-size: 32px;
-    margin-bottom: 25px;
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
 }
 
-.section-text {
-    max-width: 750px;
-    margin-bottom: 35px;
-    color: var(--text-secondary);
+.section-heading h2,
+.section-heading h1 {
+    color: var(--burgundy);
+    font-size: 36px;
+    font-weight: 800;
+    margin-top: 8px;
 }
 
+.section-heading::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background: var(--pink-dark);
+    margin: 15px auto;
+    border-radius: 5px;
+}
 
-/* ==============================
-   7. SKILLS
-============================== */
+/* ABOUT */
+.about-box {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.about-box p {
+    color: var(--gray);
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+/* SKILLS */
+.skills-section,
+.education-section {
+    background: var(--pink);
+}
 
 .skill-card {
-    background-color: var(--card-color);
-    border: 1px solid var(--border-color);
-    border-radius: var(--border-radius);
-
-    padding: 25px;
-
+    height: 100%;
+    background: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
     transition: var(--transition);
 }
 
 .skill-card:hover {
-    border-color: var(--primary-color);
-    transform: translateY(-5px);
+    transform: translateY(-8px);
+}
+
+.skill-number {
+    color: var(--pink-dark);
+    font-weight: 800;
+    font-size: 15px;
 }
 
 .skill-card h3 {
-    color: var(--light-purple);
-    margin-bottom: 8px;
+    color: var(--burgundy);
+    margin: 15px 0;
+    font-size: 22px;
 }
 
 .skill-card p {
-    color: var(--text-secondary);
-    font-size: 14px;
-    margin-bottom: 0;
+    color: var(--gray);
 }
 
-
-/* ==============================
-   8. PROJECTS
-============================== */
-
+/* PROJECTS */
 .project-card {
-    padding: 15px;
-
-    background-color: var(--card-color);
-    border: 1px solid var(--border-color);
-    border-radius: var(--border-radius);
-
+    height: 100%;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
     transition: var(--transition);
 }
 
 .project-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--primary-color);
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(112, 44, 72, 0.16);
 }
 
 .project-number {
-    color: var(--primary-color);
-    font-size: 14px;
-    margin-bottom: 10px;
+    color: var(--pink-dark);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
 }
 
 .project-card h3 {
-    color: var(--light-purple);
-    margin-bottom: 12px;
+    color: var(--burgundy);
+    margin: 18px 0;
+    font-size: 23px;
 }
 
-.project-card > .card-body > p:not(.technologies) {
-    color: var(--text-secondary);
-    margin-bottom: 18px;
+.project-card p {
+    color: var(--gray);
 }
 
-.technologies {
-    color: var(--light-purple);
+.project-tech {
+    display: inline-block;
+    background: var(--pink);
+    color: var(--burgundy);
+    padding: 6px 13px;
+    border-radius: 20px;
     font-size: 13px;
+}
+
+/* EDUCATION */
+.education-box {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.education-item {
+    border-left: 4px solid var(--pink-dark);
+    padding: 15px 22px;
     margin-bottom: 20px;
 }
 
-.project-link {
-    color: var(--secondary-color);
-    text-decoration: none;
+.education-item h3 {
+    color: var(--burgundy);
+    font-size: 21px;
+}
+
+.education-item p {
+    color: var(--gray);
+}
+
+/* CONTACT */
+.contact-container {
+    max-width: 650px;
+    margin: 60px auto;
+    padding: 45px;
+    background: white;
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.form-title {
+    text-align: center;
+    color: var(--burgundy);
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.form-description {
+    text-align: center;
+    color: var(--gray);
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label,
+.form-group legend {
+    display: block;
+    color: var(--burgundy);
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #FFFAFB;
+    outline: none;
+    color: var(--text);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--pink-dark);
+    box-shadow: 0 0 0 3px rgba(217, 155, 175, 0.15);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.options {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.option-label {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal !important;
+}
+
+.option-label input {
+    width: auto;
+    accent-color: var(--burgundy);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    background: var(--burgundy);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
     transition: var(--transition);
 }
 
-.project-link:hover {
-    color: var(--text-color);
+.submit-btn:hover {
+    background: var(--burgundy-dark);
 }
 
-
-/* ==============================
-   9. EDUCATION TABLE
-============================== */
-
-.zara {
-    width: 100%;
-    max-width: 750px;
-    margin: auto;
-
-    border-collapse: collapse;
-
-    background-color: #211634;
-    color: var(--text-color);
-    border-color: var(--border-color);
+/* PROJECTS PAGE */
+.projects-header {
+    padding: 30px 8%;
+    background: white;
 }
 
-.zara th,
-.zara td {
-    border: 1px solid var(--border-color);
-    padding: 16px;
-    text-align: left;
-    background-color: #211634;
-    color: var(--text-color);
+.back-link {
+    color: var(--burgundy);
+    font-weight: 700;
+    transition: var(--transition);
 }
 
-.zara th {
-    background-color: var(--hover-color);
+.back-link:hover {
+    color: var(--pink-dark);
+}
+
+.projects-page {
+    padding: 60px 8%;
+}
+
+/* FOOTER */
+.footer {
+    background: var(--burgundy-dark);
     color: white;
-}
-
-.zara tbody tr:nth-child(even) td {
-    background-color: #171027;
-}
-
-
-/* ==============================
-   10. FOOTER
-============================== */
-
-footer {
-    padding: 25px;
     text-align: center;
-
-    background-color: var(--bg-secondary);
-    border-top: 1px solid var(--border-color);
-
-    color: var(--text-secondary);
+    padding: 40px 15px;
 }
 
-footer p {
-    margin-bottom: 0;
+.footer h3 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 10px;
 }
 
+.footer p {
+    color: var(--pink);
+    margin: 5px 0;
+}
 
-/* ==============================
-   11. TABLET
-============================== */
+.footer .copyright {
+    font-size: 13px;
+    margin-top: 20px;
+}
 
-@media screen and (max-width: 850px) {
-
-    .navbar {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
-    }
-
-    .navbar .container-fluid {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
-    }
-
-    .navbar-nav {
-        justify-content: center;
-    }
-
+/* RESPONSIVE */
+@media (max-width: 768px) {
     .hero {
+        padding: 60px 6%;
         text-align: center;
     }
 
-    .hero-content {
-        padding-right: 0;
-        margin-bottom: 35px;
+    .hero h1 {
+        font-size: 36px;
     }
 
-    .hero-image {
+    .hero-description {
         margin: auto;
     }
 
-}
-
-
-/* ==============================
-   12. MOBILE
-============================== */
-
-@media screen and (max-width: 550px) {
-
-    .logo {
-        font-size: 22px;
+    .hero-buttons {
+        justify-content: center;
     }
 
-    .nav-link {
-        font-size: 13px;
-        margin-left: 3px;
-        padding: 6px !important;
+    .profile-decoration {
+        width: 260px;
+        height: 260px;
     }
 
-    .hero {
-        padding: 45px 5%;
-    }
-
-    .hero h2 {
-        font-size: 35px;
-    }
-
-    .hero h3 {
-        font-size: 19px;
-    }
-
-    .hero-image {
-        width: 220px;
-        height: 220px;
+    .profile-photo {
+        width: 230px;
+        height: 230px;
     }
 
     .section {
-        padding: 50px 5%;
+        padding: 60px 6%;
     }
 
-    .section-title {
-        font-size: 27px;
+    .section-heading h2,
+    .section-heading h1 {
+        font-size: 29px;
     }
 
-    .zara th,
-    .zara td {
-        padding: 10px;
-        font-size: 14px;
+    .contact-container {
+        margin: 25px 15px;
+        padding: 25px;
     }
+}
 
+
+/* CONTACT PAGE ENHANCEMENTS */
+
+.contact-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-container::before {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    background: var(--pink);
+    border-radius: 50%;
+    top: -65px;
+    right: -65px;
+    opacity: 0.6;
+}
+
+.contact-container form {
+    position: relative;
+    z-index: 1;
+}
+
+.form-group legend {
+    font-size: 16px;
+}
+
+
+
+/* PROJECTS - CLEAN DESIGN */
+
+.project-card {
+    padding: 30px;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card h3 {
+    margin-top: 20px;
+}
+
+.project-link {
+    display: inline-block;
+    width: fit-content;
+    color: var(--burgundy) !important;
+    font-weight: 700;
+    margin-top: auto;
+    padding-top: 20px;
+    text-decoration: none;
+}
+
+.project-link:hover {
+    color: var(--pink-dark) !important;
 }
